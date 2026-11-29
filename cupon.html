@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Un cupón de Fadely</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+  /* La página que abre el enlace de un cupón (0113, 29 de noviembre de 2026).
+     No muestra el descuento: el código solo se lee dentro de la aplicación,
+     con la sesión de la persona, y ahí se ve qué es y si todavía vale. Esta
+     página no consulta nada ni guarda nada: lleva a la aplicación o a la
+     tienda. */
+  .cupon { text-align: center; margin: 2.5rem 0 2rem; }
+  .codigo {
+    display: inline-block;
+    font: 700 1.6rem/1 ui-monospace, "Roboto Mono", monospace;
+    letter-spacing: 0.18em;
+    padding: 0.9rem 1.4rem;
+    border: 2px dashed var(--acento);
+    border-radius: 0.6rem;
+    color: var(--acento);
+  }
+  .boton {
+    display: block;
+    margin: 0.75rem auto;
+    max-width: 22rem;
+    padding: 0.95rem 1rem;
+    border-radius: 0.8rem;
+    text-align: center;
+    text-decoration: none;
+    font: 700 1rem/1.2 system-ui, sans-serif;
+  }
+  .principal { background: var(--acento); color: #fff; }
+  .secundario { border: 1.5px solid var(--linea); color: var(--tinta); }
+  .pie { color: var(--suave); font-size: 0.92rem; text-align: center; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="marca">Fadely</div>
+  <h1>Te pasaron un cupón</h1>
+</header>
+
+<div class="cupon">
+  <p>El código de tu cupón es</p>
+  <p><span class="codigo" id="codigo">—</span></p>
+</div>
+
+<p id="sin-codigo" hidden>Este enlace no trae ningún código. Pedile a la barbería que te lo
+vuelva a mandar.</p>
+
+<div id="con-codigo">
+  <a class="boton principal" id="abrir" href="#">Abrir en Fadely</a>
+  <p class="pie">En la aplicación ves cuánto te descuenta, en qué barbería y hasta
+  cuándo vale, y lo usás al reservar.</p>
+
+  <h2>¿Todavía no tenés Fadely?</h2>
+  <a class="boton secundario"
+     href="https://play.google.com/store/apps/details?id=com.ibarra.fadely">Bajarla de Google Play</a>
+  <a class="boton secundario" href="https://apps.apple.com/app/id6829031654">Bajarla de la App Store</a>
+  <p class="pie">Cuando la tengas, volvé a tocar el enlace del cupón, o escribí el código en
+  Perfil → Beneficios → «Tengo un código».</p>
+</div>
+
+<script>
+  // El código viene en la dirección (?c=…). Se limpia con la misma regla que
+  // la aplicación y la base: mayúsculas, solo letras y números. Así nada que
+  // alguien escriba en la dirección termina dibujado en la página.
+  (function () {
+    var crudo = new URLSearchParams(window.location.search).get('c') || '';
+    var codigo = crudo.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20);
+    if (!codigo) {
+      document.getElementById('con-codigo').hidden = true;
+      document.getElementById('sin-codigo').hidden = false;
+      document.getElementById('codigo').textContent = '—';
+      return;
+    }
+    document.getElementById('codigo').textContent = codigo;
+    // El esquema propio de la aplicación: el mismo que usan el ingreso con
+    // Google y la vuelta del pago (AndroidManifest.xml, Info.plist).
+    var enLaApp = 'com.ibarra.fadely://app/cupon?c=' + encodeURIComponent(codigo);
+    document.getElementById('abrir').href = enLaApp;
+  })();
+</script>
+
+</body>
+</html>
