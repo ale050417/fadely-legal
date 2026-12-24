@@ -5,13 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Un cupón de Fadely</title>
+<script>
+  // Desde el 24 de diciembre de 2026 el cupón tiene su página en el dominio de
+  // Fadely, que muestra cuánto descuenta y si todavía vale. Esta queda para los
+  // enlaces que ya se mandaron y para los que mandan las versiones instaladas:
+  // con un código en la dirección, lleva allá. Sin código, o con el navegador
+  // sin permiso para correr esto, se queda acá.
+  (function () {
+    var crudo = new URLSearchParams(window.location.search).get('c') || '';
+    var codigo = crudo.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 20);
+    if (codigo.length >= 4) window.location.replace('https://cupon.fadely.com.ar/' + codigo);
+  })();
+</script>
 <link rel="stylesheet" href="estilo.css">
 <style>
-  /* La página que abre el enlace de un cupón (0113, 29 de noviembre de 2026).
-     No muestra el descuento: el código solo se lee dentro de la aplicación,
-     con la sesión de la persona, y ahí se ve qué es y si todavía vale. Esta
-     página no consulta nada ni guarda nada: lleva a la aplicación o a la
-     tienda. */
+  /* La página que abría el enlace de un cupón (0113, 29 de noviembre de 2026).
+     No muestra el descuento: no consulta nada ni guarda nada. Lleva a la
+     aplicación o a la tienda. */
   .cupon { text-align: center; margin: 2.5rem 0 2rem; }
   .codigo {
     display: inline-block;
