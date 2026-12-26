@@ -14,7 +14,7 @@
     --tinta:  #EDE7DA;
     --suave:  #9AA0B0;
     --linea:  #2A2F3A;
-    --acento: #C4566A;
+    --acento: #D9677B;
   }
 }
 * { box-sizing: border-box; }
@@ -31,12 +31,36 @@ header { border-bottom: 2px solid var(--linea); padding-bottom: 1.25rem; margin-
 h1 { font-size: 1.9rem; line-height: 1.2; margin: 0.6rem 0 0.3rem; }
 h2 { font-size: 1.25rem; margin: 2.5rem 0 0.6rem; padding-top: 0.4rem; border-top: 1px solid var(--linea); }
 h3 { font-size: 1.02rem; margin: 1.6rem 0 0.4rem; }
+h4 { font-size: 0.95rem; font-style: italic; margin: 1.4rem 0 0; }
 .fecha { font: 400 0.85rem/1 system-ui, sans-serif; color: var(--suave); }
-a { color: var(--acento); }
+a { color: var(--acento); overflow-wrap: break-word; }
 table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.94rem; }
 th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--linea); vertical-align: top; }
 th { font: 600 0.78rem/1.3 system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--suave); }
 code { background: rgba(139,35,50,0.08); padding: 0.1em 0.35em; border-radius: 3px; font-size: 0.88em; }
+/* Solo mientras el documento no está publicado: el cuadro se saca antes de publicar. */
+.borrador { border: 2px dashed var(--acento); padding: 0.8rem 1rem; margin: 0 0 1.5rem; font: 400 0.95rem/1.5 system-ui, sans-serif; }
 .nota { border-left: 3px solid var(--acento); padding: 0.7rem 0 0.7rem 1rem; margin: 1.5rem 0; color: var(--suave); font-size: 0.95rem; }
+/* En un teléfono, las tablas de tres columnas se leen de arriba abajo: cada fila es
+   un bloque, con el nombre de la columna antes de cada celda. Es donde más se leen
+   estos documentos: la aplicación los abre en el navegador del teléfono. */
+@media (max-width: 40rem) {
+  .apilada, .apilada tbody, .apilada tr, .apilada td { display: block; }
+  .apilada tr:first-child { display: none; }
+  .apilada tr { padding: 0.9rem 0; border-bottom: 1px solid var(--linea); }
+  .apilada td { padding: 0; border: 0; }
+  .apilada td + td { margin-top: 0.55rem; }
+  .cuando td:first-child, .telefono td:first-child { font-weight: 600; }
+  .apilada td + td::before {
+    display: block; margin-bottom: 0.1rem;
+    font: 600 0.72rem/1.4 system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--suave);
+  }
+  .cuando td:nth-child(2)::before { content: "Cuándo"; }
+  .quien td:nth-child(2)::before { content: "Quién lo ve"; }
+  .telefono td:nth-child(3)::before { content: "Cuándo se borra"; }
+  .prestador td:nth-child(2)::before { content: "Qué hace"; }
+  .prestador td:nth-child(3)::before { content: "Qué datos ve"; }
+  .cuando td:nth-child(3)::before, .quien td:nth-child(3)::before, .telefono td:nth-child(2)::before { content: "Para qué"; }
+}
 footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 2px solid var(--linea); font: 400 0.85rem/1.6 system-ui, sans-serif; color: var(--suave); }
 nav a { margin-right: 1.2rem; font: 400 0.9rem/1 system-ui, sans-serif; }
